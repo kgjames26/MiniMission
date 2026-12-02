@@ -147,7 +147,12 @@
       const img = d.querySelector('img'); picture(id, Math.floor(i / 2)).then(src => { img.onload = () => img.classList.add('on'); img.src = src; });
       return d;
     };
-    const fill = (slot, i) => { slot.innerHTML = ''; slot.appendChild(page(i)); };
+    // le texte d'une page tient toujours dans sa case : sur un petit écran (ou une langue plus longue), la police diminue un peu
+    const fit = (slot) => requestAnimationFrame(() => slot.querySelectorAll('.mmb-tx').forEach(t => {
+      t.style.fontSize = ''; let fs = parseFloat(getComputedStyle(t).fontSize) || 16;
+      for (let k = 0; k < 14 && fs > 10 && t.scrollHeight > t.clientHeight + 1; k++) { fs -= 1; t.style.fontSize = fs + 'px'; }
+    }));
+    const fill = (slot, i) => { slot.innerHTML = ''; slot.appendChild(page(i)); fit(slot); };
     const render = () => {
       two = innerWidth > innerHeight; root.classList.toggle('two', two); root.classList.toggle('one', !two);
       if (two) at -= at % 2;
