@@ -1,4 +1,4 @@
-/* Langues de Mini Mission : français, anglais, espagnol, japonais, allemand, coréen.
+/* Langues de Mini Mission : français, anglais, néerlandais, espagnol, japonais, allemand, coréen.
    - MM.i18n.t(clé, {variables}) donne le texte dans la langue choisie (repli sur le français).
    - Chaque langue a son alphabet (lettres à ramasser), le nom des lettres À DIRE par la voix, et un mot simple par lettre.
    - Les fichiers lang-xx.js complètent MM.L10N.xx ; ce fichier contient le moteur et le français (langue d'origine du jeu).
@@ -10,6 +10,7 @@
   const LANGS = [
     { code: 'fr', name: 'Français', flag: '🇫🇷', tts: 'fr-FR', hello: 'Bonjour !' },
     { code: 'en', name: 'English', flag: '🇬🇧', tts: 'en-US', hello: 'Hello!' },
+    { code: 'nl', name: 'Nederlands', flag: '🇳🇱', tts: 'nl-NL', hello: 'Hallo!' },
     { code: 'es', name: 'Español', flag: '🇪🇸', tts: 'es-ES', hello: '¡Hola!' },
     { code: 'de', name: 'Deutsch', flag: '🇩🇪', tts: 'de-DE', hello: 'Hallo!' },
     { code: 'ja', name: '日本語', flag: '🇯🇵', tts: 'ja-JP', hello: 'こんにちは！' },
@@ -206,7 +207,8 @@
   const SAY = {
     en: [[/Farfouille/g, 'Far-fooey'], [/Filou/g, 'Feeloo'], [/Glouglou/g, 'Gloo-gloo'], [/Bidou/g, 'Beedoo']],
     es: [[/Farfouille/g, 'Farfuy'], [/Filou/g, 'Filú'], [/Glouglou/g, 'Glu-glu'], [/Bidou/g, 'Bidú'], [/Ziggy/g, 'Zigui'], [/Boing/g, 'Boin']],
-    de: [[/Farfouille/g, 'Farfuj'], [/Filou/g, 'Filu'], [/Glouglou/g, 'Glu-glu'], [/Bidou/g, 'Bidu']]
+    de: [[/Farfouille/g, 'Farfuj'], [/Filou/g, 'Filu'], [/Glouglou/g, 'Glu-glu'], [/Bidou/g, 'Bidu']],
+    nl: [[/Farfouille/g, 'Farfoej'], [/Filou/g, 'Fieloe'], [/Glouglou/g, 'Gloe-gloe'], [/Bidou/g, 'Biedoe']]
   };
   function clean(t) {
     for (const [re, w] of SAY[MM.i18n.lang] || []) t = String(t || '').replace(re, w);
@@ -222,7 +224,7 @@
 (function () {
   const MM = window.MM, done = {};
   function loadStory(l) {
-    if (!/^(en|es|de|ja|ko)$/.test(l) || done[l] || (MM.STORY_L10N && MM.STORY_L10N[l])) return;
+    if (!/^(en|nl|es|de|ja|ko)$/.test(l) || done[l] || (MM.STORY_L10N && MM.STORY_L10N[l])) return;
     done[l] = true; const s = document.createElement('script'); s.src = 'story-' + l + '.js'; s.async = true; document.head.appendChild(s);
   }
   MM.loadStory = loadStory;
